@@ -1,0 +1,36 @@
+{
+  "title": "Cliffline Mirage",
+  "location": "Vista Alegre · Ibiza",
+  "tagline": "Designer architecture suspended above the southern coast.",
+  "heroImage": "https://plstaticserviceaccount-lvs-wcp-euwe-g8bceahmfxd3gdaa.z01.azurefd.net/customappcontent/Client/INVENIO/bp/756/villa_images/new-luxury-designer-villa-in-exclusive-urbanisation-luxury-designer-villa-in-exclusive-urbanisation.jpeg",
+  "description": "A modern villa shaped by its cliffside, in one of Ibiza's most discreet enclaves.\n\nSet within the gated enclave of Vista Alegre, the residence unfolds across two generous floors and seven en-suite bedrooms, each oriented toward the open sea. The site faces the bays of Porroig and Es Cubells — a stretch of coast many consider the most beautiful panorama in the Balearics.\n\nThe architecture is deliberate and quietly assertive. Sliding glass walls dissolve the line between the living spaces and the pool terrace, drawing in light, breeze, and view in equal measure. Interior volumes rise tall, framed by clean stone, deep sofas, and glass that runs from floor to ceiling.",
+  "specs": [
+    { "label": "Bedrooms", "value": "7" },
+    { "label": "Bathrooms", "value": "7" },
+    { "label": "Guests", "value": "7" },
+    { "label": "Interior m²", "value": "732" },
+    { "label": "Plot m²", "value": "2,795" },
+    { "label": "Price", "value": "On request" }
+  ],
+  "gallery": [
+    "https://plstaticserviceaccount-lvs-wcp-euwe-g8bceahmfxd3gdaa.z01.azurefd.net/customappcontent/Client/INVENIO/bp/756/villa_images/new-luxury-designer-villa-in-exclusive-urbanisation (13).jpeg",
+    "https://plstaticserviceaccount-lvs-wcp-euwe-g8bceahmfxd3gdaa.z01.azurefd.net/customappcontent/Client/INVENIO/bp/756/villa_images/new-luxury-designer-villa-in-exclusive-urbanisation (1).jpeg",
+    "https://plstaticserviceaccount-lvs-wcp-euwe-g8bceahmfxd3gdaa.z01.azurefd.net/customappcontent/Client/INVENIO/bp/756/villa_images/new-luxury-designer-villa-in-exclusive-urbanisation (2).jpeg",
+    "https://plstaticserviceaccount-lvs-wcp-euwe-g8bceahmfxd3gdaa.z01.azurefd.net/customappcontent/Client/INVENIO/bp/756/villa_images/new-luxury-designer-villa-in-exclusive-urbanisation (4).jpeg"
+  ],
+  "features": [
+    {
+      "title": "Architecture",
+      "items": ["Designer two-floor layout", "Floor-to-ceiling glazing", "Roof terrace", "Private terraces"]
+    },
+    {
+      "title": "Wellness & Pool",
+      "items": ["Infinity pool", "Sun loungers", "Gym & fitness equipment"]
+    },
+    {
+      "title": "Living",
+      "items": ["Air conditioning", "Central heating", "Smart TV", "High-speed Wi-Fi"]
+    }
+  ],
+  "coordinates": "38.8812, 1.2821"
+}

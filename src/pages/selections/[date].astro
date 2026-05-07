@@ -1,0 +1,58 @@
+---
+import { getEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PropertyHero from '../../components/PropertyHero.astro';
+import PropertyDetails from '../../components/PropertyDetails.astro';
+import ImageGallery from '../../components/ImageGallery.astro';
+import Features from '../../components/Features.astro';
+
+const { date } = Astro.params;
+
+if (!date) {
+    return Astro.redirect('/404');
+}
+
+const selection = await getEntry('selections', date);
+
+if (!selection) {
+    return Astro.redirect('/404');
+}
+
+const propertyEntries = await Promise.all(
+  selection.data.properties.map(id => getEntry('properties', id))
+);
+---
+
+<Layout title={`Selección ${selection.data.date} | Private Collection`}>
+  <nav class="fixed top-0 w-full z-50 px-8 py-6 flex justify-between items-center mix-blend-difference text-white">
+    <a href="/" class="text-xl font-serif">Private Collection</a>
+    <div class="text-[10px] uppercase tracking-widest">{selection.data.clientName} · {selection.data.date}</div>
+  </nav>
+
+  <main>
+    {propertyEntries.map((property, index) => (
+      property && (
+        <article class={index > 0 ? "mt-32 border-t border-gray-100 pt-32" : ""}>
+          <PropertyHero
+            title={property.data.title}
+            location={property.data.location}
+            tagline={property.data.tagline}
+            image={property.data.heroImage}
+          />
+          <PropertyDetails
+            title="The Residence"
+            description={property.data.description}
+            specs={property.data.specs}
+          />
+          <ImageGallery images={property.data.gallery} />
+          <Features categories={property.data.features} />
+        </article>
+      )
+    ))}
+  </main>
+
+  <footer class="py-24 text-center border-t border-gray-100">
+    <p class="font-serif italic text-2xl mb-4">Private Collection</p>
+    <p class="text-[10px] uppercase tracking-[0.3em] text-gray-400">Ibiza · Curated Residences · 2024</p>
+  </footer>
+</Layout>

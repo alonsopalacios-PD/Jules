@@ -1,0 +1,27 @@
+---
+interface Props {
+    title: string;
+    location: string;
+    tagline: string;
+    image: string;
+}
+
+const { title, location, tagline, image } = Astro.props;
+---
+
+<section class="relative h-[90vh] w-full overflow-hidden">
+    <img
+        src={image}
+        alt={title}
+        class="absolute inset-0 w-full h-full object-cover"
+    />
+    <div class="absolute inset-0 bg-black/20"></div>
+    <div class="absolute inset-0 flex flex-col items-center justify-center text-white text-center px-4">
+        <p class="text-sm uppercase tracking-[0.3em] mb-4 font-light">{location}</p>
+        <h1 class="text-5xl md:text-7xl font-serif mb-6">{title}</h1>
+        <p class="text-xl md:text-2xl font-serif italic font-light">{tagline}</p>
+    </div>
+    <div class="absolute bottom-12 left-1/2 -translate-x-1/2">
+        <div class="w-[1px] h-12 bg-white/50"></div>
+    </div>
+</section>

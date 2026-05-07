@@ -1,0 +1,23 @@
+---
+interface Props {
+    images: string[];
+}
+
+const { images } = Astro.props;
+---
+
+<section class="px-6 pb-24">
+    <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {images.map((image, index) => (
+                <div class={`overflow-hidden ${index === 0 || index === 3 ? 'md:col-span-2' : ''}`}>
+                    <img
+                        src={image}
+                        alt={`Gallery view ${index + 1}`}
+                        class="w-full h-full object-cover aspect-[16/9] hover:scale-105 transition-transform duration-700"
+                    />
+                </div>
+            ))}
+        </div>
+    </div>
+</section>

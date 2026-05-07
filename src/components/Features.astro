@@ -1,0 +1,31 @@
+---
+interface Props {
+    categories: {
+        title: string;
+        items: string[];
+    }[];
+}
+
+const { categories } = Astro.props;
+---
+
+<section class="bg-[#f9f9f9] py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+        <h2 class="text-xs uppercase tracking-[0.3em] text-gray-400 mb-16 text-center">Provisions & Details</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-16">
+            {categories.map(category => (
+                <div>
+                    <h3 class="text-lg font-serif mb-6 border-b border-gray-200 pb-2">{category.title}</h3>
+                    <ul class="space-y-3">
+                        {category.items.map(item => (
+                            <li class="text-gray-500 font-light flex items-start">
+                                <span class="mr-2 mt-1.5 w-1 h-1 bg-gray-300 rounded-full shrink-0"></span>
+                                {item}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>

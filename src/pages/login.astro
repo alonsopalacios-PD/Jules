@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+let error = "";
+
+if (Astro.request.method === "POST") {
+  try {
+    const data = await Astro.request.formData();
+    const password = data.get("password");
+
+    // Simple password check (In a real app, use environment variables)
+    if (password === "ibiza2024") {
+      Astro.cookies.set("auth_session", "true", { path: "/" });
+      return Astro.redirect("/");
+    } else {
+      error = "Contraseña incorrecta";
+    }
+  } catch (e) {
+    if (e instanceof Error) {
+      console.error(e.message);
+    }
+  }
+}
+---
+
+<Layout title="Acceso Privado | Private Collection">
+  <main class="min-h-screen flex items-center justify-center px-6">
+    <div class="w-full max-w-md">
+      <div class="text-center mb-12">
+        <h1 class="text-3xl font-serif mb-2">Private Collection</h1>
+        <p class="text-gray-400 uppercase tracking-widest text-xs">Curated Residences</p>
+      </div>
+
+      <form method="POST" class="space-y-6">
+        <div>
+          <label for="password" class="block text-xs uppercase tracking-widest text-gray-400 mb-2">Contraseña de acceso</label>
+          <input
+            type="password"
+            name="password"
+            id="password"
+            required
+            class="w-full bg-transparent border-b border-gray-300 py-3 focus:outline-none focus:border-black transition-colors font-light"
+            placeholder="Introduce tu clave"
+          />
+        </div>
+
+        {error && <p class="text-red-500 text-sm font-light">{error}</p>}
+
+        <button
+          type="submit"
+          class="w-full bg-black text-white py-4 text-sm uppercase tracking-[0.2em] hover:bg-gray-900 transition-colors"
+        >
+          Entrar
+        </button>
+      </form>
+    </div>
+  </main>
+</Layout>
