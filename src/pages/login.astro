@@ -7,10 +7,16 @@ if (Astro.request.method === "POST") {
   try {
     const data = await Astro.request.formData();
     const password = data.get("password");
+    const SITE_PASSWORD = import.meta.env.SITE_PASSWORD;
 
-    // Simple password check (In a real app, use environment variables)
-    if (password === "ibiza2024") {
-      Astro.cookies.set("auth_session", "true", { path: "/" });
+    // Simple password check
+    if (password === SITE_PASSWORD && SITE_PASSWORD !== undefined) {
+      Astro.cookies.set("auth_session", "true", {
+        path: "/",
+        httpOnly: true,
+        secure: import.meta.env.PROD,
+        sameSite: 'lax'
+      });
       return Astro.redirect("/");
     } else {
       error = "Contraseña incorrecta";
