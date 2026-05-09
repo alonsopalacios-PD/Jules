@@ -11,10 +11,16 @@ const { images } = Astro.props;
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             {images.map((image, index) => (
                 <div class={`overflow-hidden ${index === 0 || index === 3 ? 'md:col-span-2' : ''}`}>
+                    {/*
+                      Optimization: Gallery images are lazy-loaded and decoded asynchronously
+                      to reduce main thread blocking and initial page load weight.
+                    */}
                     <img
                         src={image}
                         alt={`Gallery view ${index + 1}`}
                         class="w-full h-full object-cover aspect-[16/9] hover:scale-105 transition-transform duration-700"
+                        loading="lazy"
+                        decoding="async"
                     />
                 </div>
             ))}

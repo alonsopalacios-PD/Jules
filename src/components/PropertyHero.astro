@@ -4,16 +4,26 @@ interface Props {
     location: string;
     tagline: string;
     image: string;
+    loading?: "lazy" | "eager";
+    fetchpriority?: "high" | "low" | "auto";
 }
 
-const { title, location, tagline, image } = Astro.props;
+const { title, location, tagline, image, loading = "lazy", fetchpriority = "auto" } = Astro.props;
 ---
 
 <section class="relative h-[90vh] w-full overflow-hidden">
+    {/*
+      Optimization: Image loading strategy
+      - LCP optimization: The first hero image on the page should use loading="eager" and fetchpriority="high".
+      - Off-screen optimization: Subsequent hero images use loading="lazy" to save bandwidth.
+    */}
     <img
         src={image}
         alt={title}
         class="absolute inset-0 w-full h-full object-cover"
+        loading={loading}
+        fetchpriority={fetchpriority}
+        decoding={loading === "eager" ? "sync" : "async"}
     />
     <div class="absolute inset-0 bg-black/20"></div>
     <div class="absolute inset-0 flex flex-col items-center justify-center text-white text-center px-4">
