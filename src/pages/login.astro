@@ -8,9 +8,16 @@ if (Astro.request.method === "POST") {
     const data = await Astro.request.formData();
     const password = data.get("password");
 
-    // Simple password check (In a real app, use environment variables)
-    if (password === "ibiza2024") {
-      Astro.cookies.set("auth_session", "true", { path: "/" });
+    if (!import.meta.env.SITE_PASSWORD) {
+      console.error("SITE_PASSWORD environment variable is not set");
+      error = "Error de configuración del servidor";
+    } else if (password === import.meta.env.SITE_PASSWORD) {
+      Astro.cookies.set("auth_session", "true", {
+        path: "/",
+        httpOnly: true,
+        sameSite: "lax",
+        secure: import.meta.env.PROD,
+      });
       return Astro.redirect("/");
     } else {
       error = "Contraseña incorrecta";
@@ -39,12 +46,13 @@ if (Astro.request.method === "POST") {
             name="password"
             id="password"
             required
+            autocomplete="current-password"
             class="w-full bg-transparent border-b border-gray-300 py-3 focus:outline-none focus:border-black transition-colors font-light"
             placeholder="Introduce tu clave"
           />
         </div>
 
-        {error && <p class="text-red-500 text-sm font-light">{error}</p>}
+        {error && <p class="text-red-500 text-sm font-light" role="alert">{error}</p>}
 
         <button
           type="submit"
