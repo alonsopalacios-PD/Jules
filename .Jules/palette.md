@@ -1,0 +1,3 @@
+## 2025-05-14 - Accessible Form Error Handling
+**Learning:** Combining `aria-invalid`, `aria-describedby`, and `role="alert"` ensures that error states are immediately and clearly communicated to assistive technologies. Additionally, standard Tailwind `text-gray-400` on white backgrounds fails WCAG AA contrast for small text; `text-gray-600` is the minimum recommended for accessibility in this project's monochrome palette.
+**Action:** Implement ARIA-linked error messages for all form inputs and audit all labels/secondary text to ensure they meet a minimum contrast ratio by using `text-gray-600` or darker.
