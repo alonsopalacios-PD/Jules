@@ -28,31 +28,78 @@ if (Astro.request.method === "POST") {
     <div class="w-full max-w-md">
       <div class="text-center mb-12">
         <h1 class="text-3xl font-serif mb-2">Private Collection</h1>
-        <p class="text-gray-400 uppercase tracking-widest text-xs">Curated Residences</p>
+        <p class="text-gray-600 uppercase tracking-widest text-xs">Curated Residences</p>
       </div>
 
-      <form method="POST" class="space-y-6">
+      <form method="POST" class="space-y-6" novalidate>
         <div>
-          <label for="password" class="block text-xs uppercase tracking-widest text-gray-400 mb-2">Contraseña de acceso</label>
-          <input
-            type="password"
-            name="password"
-            id="password"
-            required
-            class="w-full bg-transparent border-b border-gray-300 py-3 focus:outline-none focus:border-black transition-colors font-light"
-            placeholder="Introduce tu clave"
-          />
+          <label for="password" class="block text-xs uppercase tracking-widest text-gray-600 mb-2">Contraseña de acceso</label>
+          <div class="relative">
+            <input
+              type="password"
+              name="password"
+              id="password"
+              required
+              autocomplete="current-password"
+              aria-invalid={error ? "true" : "false"}
+              aria-describedby={error ? "error-message" : undefined}
+              class="w-full bg-transparent border-b border-gray-300 py-3 pr-10 focus:outline-none focus:border-black transition-colors font-light"
+              placeholder="Introduce tu clave"
+            />
+            <button
+              type="button"
+              id="toggle-password"
+              class="absolute right-0 top-1/2 -translate-y-1/2 p-2 text-gray-400 hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-black rounded-sm transition-colors"
+              aria-label="Mostrar contraseña"
+            >
+              <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg id="eye-off-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/>
+              </svg>
+            </button>
+          </div>
         </div>
 
-        {error && <p class="text-red-500 text-sm font-light">{error}</p>}
+        {error && (
+          <div role="alert" id="error-message" class="flex items-center gap-2 text-red-600 text-sm font-light">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>
+            </svg>
+            {error}
+          </div>
+        )}
 
         <button
           type="submit"
-          class="w-full bg-black text-white py-4 text-sm uppercase tracking-[0.2em] hover:bg-gray-900 transition-colors"
+          class="w-full bg-black text-white py-4 text-sm uppercase tracking-[0.2em] hover:bg-gray-900 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-black transition-colors"
         >
           Entrar
         </button>
       </form>
     </div>
   </main>
+
+  <script>
+    const toggleButton = document.getElementById('toggle-password');
+    const passwordInput = document.getElementById('password') as HTMLInputElement;
+    const eyeIcon = document.getElementById('eye-icon');
+    const eyeOffIcon = document.getElementById('eye-off-icon');
+
+    if (toggleButton && passwordInput && eyeIcon && eyeOffIcon) {
+      toggleButton.addEventListener('click', () => {
+        const isPassword = passwordInput.type === 'password';
+        passwordInput.type = isPassword ? 'text' : 'password';
+
+        eyeIcon.classList.toggle('hidden');
+        eyeOffIcon.classList.toggle('hidden');
+
+        toggleButton.setAttribute(
+          'aria-label',
+          isPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'
+        );
+      });
+    }
+  </script>
 </Layout>
