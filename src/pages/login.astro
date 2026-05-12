@@ -7,17 +7,28 @@ if (Astro.request.method === "POST") {
   try {
     const data = await Astro.request.formData();
     const password = data.get("password");
+    // Support both Vite-style and process-style environment variables for SSR compatibility
+    const SITE_PASSWORD = import.meta.env.SITE_PASSWORD || process.env.SITE_PASSWORD;
 
-    // Simple password check (In a real app, use environment variables)
-    if (password === "ibiza2024") {
-      Astro.cookies.set("auth_session", "true", { path: "/" });
+    if (!SITE_PASSWORD) {
+      throw new Error("SITE_PASSWORD environment variable is not set");
+    }
+
+    if (password === SITE_PASSWORD) {
+      Astro.cookies.set("auth_session", "true", {
+        path: "/",
+        httpOnly: true,
+        sameSite: "lax",
+        secure: import.meta.env.PROD
+      });
       return Astro.redirect("/");
     } else {
       error = "Contraseña incorrecta";
     }
   } catch (e) {
     if (e instanceof Error) {
-      console.error(e.message);
+      console.error("Login error:", e.message);
+      error = "Error en el sistema. Por favor, contacte con el administrador.";
     }
   }
 }
@@ -39,12 +50,15 @@ if (Astro.request.method === "POST") {
             name="password"
             id="password"
             required
+            autocomplete="current-password"
+            aria-invalid={error ? "true" : "false"}
+            aria-describedby={error ? "login-error" : undefined}
             class="w-full bg-transparent border-b border-gray-300 py-3 focus:outline-none focus:border-black transition-colors font-light"
             placeholder="Introduce tu clave"
           />
         </div>
 
-        {error && <p class="text-red-500 text-sm font-light">{error}</p>}
+        {error && <p id="login-error" role="alert" class="text-red-500 text-sm font-light">{error}</p>}
 
         <button
           type="submit"
