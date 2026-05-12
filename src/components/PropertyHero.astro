@@ -4,15 +4,29 @@ interface Props {
     location: string;
     tagline: string;
     image: string;
+    loading?: "eager" | "lazy";
+    fetchpriority?: "high" | "low" | "auto";
+    decoding?: "async" | "sync" | "auto";
 }
 
-const { title, location, tagline, image } = Astro.props;
+const {
+    title,
+    location,
+    tagline,
+    image,
+    loading = "eager",
+    fetchpriority = "high",
+    decoding = "async"
+} = Astro.props;
 ---
 
 <section class="relative h-[90vh] w-full overflow-hidden">
     <img
         src={image}
         alt={title}
+        loading={loading}
+        fetchpriority={fetchpriority}
+        decoding={decoding}
         class="absolute inset-0 w-full h-full object-cover"
     />
     <div class="absolute inset-0 bg-black/20"></div>
