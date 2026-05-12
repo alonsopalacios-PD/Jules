@@ -14,6 +14,8 @@ const { images } = Astro.props;
                     <img
                         src={image}
                         alt={`Gallery view ${index + 1}`}
+                        loading="lazy"
+                        decoding="async"
                         class="w-full h-full object-cover aspect-[16/9] hover:scale-105 transition-transform duration-700"
                     />
                 </div>
