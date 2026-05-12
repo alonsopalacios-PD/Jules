@@ -1,0 +1,3 @@
+## 2025-02-14 - Login Form Accessibility and Contrast
+**Learning:** In a minimalist monochrome design, standard gray-400 text (often used for labels or helper text) fails WCAG AA contrast standards on white backgrounds. Additionally, basic forms often lack critical accessibility attributes like `aria-invalid`, `aria-describedby`, and proper `autocomplete` values, which are essential for a professional and accessible user experience.
+**Action:** Always verify color contrast for small text and use at least `text-gray-600` or darker for readable labels. Ensure all form inputs have associated ARIA attributes for error states and proper autocomplete tokens to support password managers and screen readers.
