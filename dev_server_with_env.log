@@ -1,0 +1,17 @@
+
+> app@0.0.1 dev /app
+> astro dev
+
+[vite] connected.
+10:17:17 [types] Generated 1ms
+[vite] connected.
+10:17:17 [content] Syncing content
+10:17:17 [content] Synced content
+ astro  v6.3.1 ready in 2583 ms
+┃ Local    http://localhost:4321/
+┃ Network  use --host to expose
+10:17:17 watching for file changes...
+10:17:26 [200] /login 43ms
+10:17:27 [200] POST /login 5ms
+10:17:29 [302] POST /login 4ms
+10:17:29 [200] / 69ms
