@@ -28,31 +28,51 @@ if (Astro.request.method === "POST") {
     <div class="w-full max-w-md">
       <div class="text-center mb-12">
         <h1 class="text-3xl font-serif mb-2">Private Collection</h1>
-        <p class="text-gray-400 uppercase tracking-widest text-xs">Curated Residences</p>
+        <p class="text-gray-600 uppercase tracking-widest text-xs">Curated Residences</p>
       </div>
 
-      <form method="POST" class="space-y-6">
+      <form method="POST" class="space-y-6" id="login-form">
         <div>
-          <label for="password" class="block text-xs uppercase tracking-widest text-gray-400 mb-2">Contraseña de acceso</label>
+          <label for="password" class="block text-xs uppercase tracking-widest text-gray-600 mb-2">Contraseña de acceso</label>
           <input
             type="password"
             name="password"
             id="password"
             required
+            autocomplete="current-password"
+            aria-invalid={error ? "true" : "false"}
+            aria-describedby={error ? "error-message" : undefined}
             class="w-full bg-transparent border-b border-gray-300 py-3 focus:outline-none focus:border-black transition-colors font-light"
             placeholder="Introduce tu clave"
           />
         </div>
 
-        {error && <p class="text-red-500 text-sm font-light">{error}</p>}
+        {error && <p id="error-message" role="alert" class="text-red-500 text-sm font-light">{error}</p>}
 
         <button
           type="submit"
-          class="w-full bg-black text-white py-4 text-sm uppercase tracking-[0.2em] hover:bg-gray-900 transition-colors"
+          id="submit-button"
+          class="w-full bg-black text-white py-4 text-sm uppercase tracking-[0.2em] hover:bg-gray-900 transition-colors flex items-center justify-center disabled:bg-gray-800 disabled:cursor-not-allowed"
         >
-          Entrar
+          <span id="button-text">Entrar</span>
+          <span id="button-loader" class="hidden ml-2 h-4 w-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
         </button>
       </form>
     </div>
   </main>
 </Layout>
+
+<script>
+  const form = document.getElementById('login-form') as HTMLFormElement;
+  const button = document.getElementById('submit-button') as HTMLButtonElement;
+  const buttonText = document.getElementById('button-text');
+  const loader = document.getElementById('button-loader');
+
+  if (form && button && buttonText && loader) {
+    form.addEventListener('submit', () => {
+      button.disabled = true;
+      buttonText.textContent = 'Verificando...';
+      loader.classList.remove('hidden');
+    });
+  }
+</script>

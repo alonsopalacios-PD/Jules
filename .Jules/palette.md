@@ -1,0 +1,3 @@
+## 2025-05-13 - Enhanced Login UX and Accessibility
+**Learning:** The project's minimalist design (text-gray-400) often conflicts with WCAG AA contrast standards. Moving to text-gray-600 maintains the aesthetic while improving readability. Additionally, providing immediate feedback on SSR form submissions via client-side scripts is crucial for perceived performance.
+**Action:** Always check contrast levels for secondary text and implement client-side loading states for all form submissions to provide "instant" feedback before the server redirects. Use aria-invalid and aria-describedby for error states to ensure a robust screen reader experience.
