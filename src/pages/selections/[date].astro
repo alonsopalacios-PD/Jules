@@ -38,6 +38,8 @@ const propertyEntries = await Promise.all(
             location={property.data.location}
             tagline={property.data.tagline}
             image={property.data.heroImage}
+            loading={index === 0 ? "eager" : "lazy"}
+            fetchpriority={index === 0 ? "high" : "low"}
           />
           <PropertyDetails
             title="The Residence"
