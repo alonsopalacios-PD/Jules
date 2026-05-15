@@ -1,0 +1,3 @@
+## 2025-05-22 - LCP Optimization and Middleware Verification
+**Learning:** In Astro applications with SSR and middleware-based authentication, automated performance verification requires manual cookie injection (`auth_session=true`) to bypass security gates. Additionally, prioritizing the first item in a data-driven list using `fetchpriority="high"` and `loading="eager"` significantly improves LCP, while subsequent items should strictly use `loading="lazy"` to avoid bandwidth contention.
+**Action:** Always check for middleware in `src/middleware/` before writing Playwright scripts. Implement tiered loading logic (index === 0) for lists of hero images.
