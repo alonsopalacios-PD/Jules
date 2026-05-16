@@ -39,16 +39,18 @@ if (Astro.request.method === "POST") {
             name="password"
             id="password"
             required
+            aria-invalid={error ? "true" : "false"}
+            aria-describedby={error ? "login-error" : undefined}
             class="w-full bg-transparent border-b border-gray-300 py-3 focus:outline-none focus:border-black transition-colors font-light"
             placeholder="Introduce tu clave"
           />
         </div>
 
-        {error && <p class="text-red-500 text-sm font-light">{error}</p>}
+        {error && <p id="login-error" role="alert" class="text-red-500 text-sm font-light">{error}</p>}
 
         <button
           type="submit"
-          class="w-full bg-black text-white py-4 text-sm uppercase tracking-[0.2em] hover:bg-gray-900 transition-colors"
+          class="w-full bg-black text-white py-4 text-sm uppercase tracking-[0.2em] hover:bg-gray-900 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
         >
           Entrar
         </button>
@@ -56,3 +58,16 @@ if (Astro.request.method === "POST") {
     </div>
   </main>
 </Layout>
+
+<script>
+  const form = document.querySelector('form');
+  const button = form?.querySelector('button[type="submit"]');
+
+  form?.addEventListener('submit', () => {
+    if (button) {
+      button.setAttribute('disabled', 'true');
+      button.textContent = 'Verificando...';
+      button.classList.add('opacity-70', 'cursor-not-allowed');
+    }
+  });
+</script>
