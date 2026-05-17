@@ -1,0 +1,16 @@
+
+> app@0.0.1 dev /app
+> astro dev
+
+[vite] connected.
+10:37:44 [types] Generated 1ms
+[vite] connected.
+10:37:45 [content] Syncing content
+10:37:45 [content] Synced content
+10:37:45 [vite] Re-optimizing dependencies because vite config has changed
+ astro  v6.3.3 ready in 2575 ms
+┃ Local    http://localhost:4321/
+┃ Network  use --host to expose
+10:37:45 watching for file changes...
+10:37:47 [200] /selections/2024-05-22 95ms
+ ELIFECYCLE  Command failed with exit code 143.
