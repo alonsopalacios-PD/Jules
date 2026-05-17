@@ -28,27 +28,31 @@ if (Astro.request.method === "POST") {
     <div class="w-full max-w-md">
       <div class="text-center mb-12">
         <h1 class="text-3xl font-serif mb-2">Private Collection</h1>
-        <p class="text-gray-400 uppercase tracking-widest text-xs">Curated Residences</p>
+        <p class="text-gray-600 uppercase tracking-widest text-xs">Curated Residences</p>
       </div>
 
-      <form method="POST" class="space-y-6">
+      <form method="POST" class="space-y-6" id="login-form">
         <div>
-          <label for="password" class="block text-xs uppercase tracking-widest text-gray-400 mb-2">Contraseña de acceso</label>
+          <label for="password" class="block text-xs uppercase tracking-widest text-gray-600 mb-2">Contraseña de acceso</label>
           <input
             type="password"
             name="password"
             id="password"
             required
-            class="w-full bg-transparent border-b border-gray-300 py-3 focus:outline-none focus:border-black transition-colors font-light"
+            autocomplete="current-password"
+            aria-invalid={error ? "true" : "false"}
+            aria-describedby={error ? "login-error" : undefined}
+            class="w-full bg-transparent border-b border-gray-300 py-3 focus:outline-none focus:border-black focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 transition-colors font-light"
             placeholder="Introduce tu clave"
           />
         </div>
 
-        {error && <p class="text-red-500 text-sm font-light">{error}</p>}
+        {error && <p id="login-error" role="alert" class="text-red-500 text-sm font-light">{error}</p>}
 
         <button
           type="submit"
-          class="w-full bg-black text-white py-4 text-sm uppercase tracking-[0.2em] hover:bg-gray-900 transition-colors"
+          id="submit-btn"
+          class="w-full bg-black text-white py-4 text-sm uppercase tracking-[0.2em] hover:bg-gray-900 focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 outline-none transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed"
         >
           Entrar
         </button>
@@ -56,3 +60,15 @@ if (Astro.request.method === "POST") {
     </div>
   </main>
 </Layout>
+
+<script>
+  const form = document.getElementById('login-form') as HTMLFormElement;
+  const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
+
+  form?.addEventListener('submit', () => {
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Verificando...';
+    }
+  });
+</script>
