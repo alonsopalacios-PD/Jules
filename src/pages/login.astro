@@ -31,7 +31,7 @@ if (Astro.request.method === "POST") {
         <p class="text-gray-400 uppercase tracking-widest text-xs">Curated Residences</p>
       </div>
 
-      <form method="POST" class="space-y-6">
+      <form method="POST" class="space-y-6" id="login-form">
         <div>
           <label for="password" class="block text-xs uppercase tracking-widest text-gray-400 mb-2">Contraseña de acceso</label>
           <input
@@ -39,20 +39,37 @@ if (Astro.request.method === "POST") {
             name="password"
             id="password"
             required
-            class="w-full bg-transparent border-b border-gray-300 py-3 focus:outline-none focus:border-black transition-colors font-light"
+            autocomplete="current-password"
+            aria-invalid={error ? "true" : "false"}
+            aria-describedby={error ? "error-message" : undefined}
+            class="w-full bg-transparent border-b border-gray-300 py-3 focus:outline-none focus:border-black focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 transition-all font-light"
             placeholder="Introduce tu clave"
           />
         </div>
 
-        {error && <p class="text-red-500 text-sm font-light">{error}</p>}
+        {error && <p id="error-message" role="alert" class="text-red-500 text-sm font-light">{error}</p>}
 
         <button
           type="submit"
-          class="w-full bg-black text-white py-4 text-sm uppercase tracking-[0.2em] hover:bg-gray-900 transition-colors"
+          id="submit-button"
+          class="w-full bg-black text-white py-4 text-sm uppercase tracking-[0.2em] hover:bg-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 transition-all"
         >
           Entrar
         </button>
       </form>
+
+      <script>
+        const form = document.getElementById('login-form') as HTMLFormElement;
+        const button = document.getElementById('submit-button') as HTMLButtonElement;
+
+        if (form && button) {
+          form.addEventListener('submit', () => {
+            button.disabled = true;
+            button.textContent = 'Verificando...';
+            button.classList.add('opacity-70', 'cursor-not-allowed');
+          });
+        }
+      </script>
     </div>
   </main>
 </Layout>

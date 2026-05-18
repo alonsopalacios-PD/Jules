@@ -1,0 +1,3 @@
+## 2024-05-18 - Login Form UX and Accessibility
+**Learning:** For minimalist SSR forms, a tiny client-side script that disables the submit button and updates its text (e.g., 'Verificando...') provides essential immediate feedback and prevents duplicate submissions. Accessibility is significantly improved by linking error messages with 'aria-describedby', 'aria-invalid', and 'role="alert"', while 'autocomplete' ensures a smoother experience for users with password managers.
+**Action:** Apply this tiered feedback and accessibility pattern to all authentication and critical form submission pages.
