@@ -3,17 +3,28 @@ import Layout from '../layouts/Layout.astro';
 
 let error = "";
 
+const SITE_PASSWORD = import.meta.env.SITE_PASSWORD || process.env.SITE_PASSWORD;
+
 if (Astro.request.method === "POST") {
   try {
-    const data = await Astro.request.formData();
-    const password = data.get("password");
-
-    // Simple password check (In a real app, use environment variables)
-    if (password === "ibiza2024") {
-      Astro.cookies.set("auth_session", "true", { path: "/" });
-      return Astro.redirect("/");
+    if (!SITE_PASSWORD) {
+      error = "Error de configuración del servidor.";
+      console.error("SITE_PASSWORD is not defined in environment variables.");
     } else {
-      error = "Contraseña incorrecta";
+      const data = await Astro.request.formData();
+      const password = data.get("password");
+
+      if (password === SITE_PASSWORD) {
+        Astro.cookies.set("auth_session", "true", {
+          path: "/",
+          httpOnly: true,
+          secure: import.meta.env.PROD,
+          sameSite: "lax",
+        });
+        return Astro.redirect("/");
+      } else {
+        error = "Contraseña incorrecta";
+      }
     }
   } catch (e) {
     if (e instanceof Error) {
